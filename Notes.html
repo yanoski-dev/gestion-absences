@@ -128,7 +128,7 @@
 if(notesAdmin.length){
 let div=document.createElement('div');
 div.style.cssText='background:#e8f8f0;border:2px solid #27ae60;border-radius:12px;padding:15px;margin:15px;font-family:Arial';
-div.innerHTML='<h2>📝 Notes ajoutées par l\'administration</h2>'+notesAdmin.map(n=>'<p><b>'+n.matiere+' :</b> '+n.note+'/20</p>').join('');
+div.innerHTML='<h2>📝 Notes ajoutées par l\'administration</h2>'+notesAdmin.map(n=>'<p><b>'+n.matiere+' :</b> '+n.valeur+'/20</p>').join('');
 document.body.prepend(div);
 }
   </script>
