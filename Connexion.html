@@ -26,6 +26,7 @@ async function connexion(){
   const id=document.getElementById('id').value.trim().toUpperCase();
   const mdp=document.getElementById('mdp').value.trim();
   const msg=document.getElementById('msg');
+  if(id==='ADMIN'&&mdp==='admin123'){localStorage.setItem('role','admin');window.location.href='Admin.html';return;}
   if(mdp!=='1234'){msg.textContent='Mot de passe incorrect';return;}
   try{
     const r=await fetch('Eleves.json');
