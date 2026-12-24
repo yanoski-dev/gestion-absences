@@ -257,6 +257,13 @@
       localStorage.removeItem("identifiantEleve");
       window.location.href = "Connexion.html";
     }
+    let annonces=JSON.parse(localStorage.getItem('annoncesAdmin')||'[]');
+if(annonces.length){
+let div=document.createElement('div');
+div.style.cssText='background:#fff3cd;border:2px solid #f0ad4e;border-radius:12px;padding:15px;margin:15px;font-family:Arial';
+div.innerHTML='<h2>📢 Annonces</h2>'+annonces.map(a=>'<p><b>'+a.titre+'</b> ('+a.date+')<br>'+a.texte+'</p>').join('');
+document.body.prepend(div);
+}
   </script>
 
 </body>
