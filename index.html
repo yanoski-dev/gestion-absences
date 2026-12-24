@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduParents - Suivi scolaire</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #172b4d;
+}
+
+/* EN-TÊTE */
+header {
+    background: #102d50;
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    margin-top: 10px;
+    color: #dceaff;
+    font-size: 16px;
+}
+
+/* ACCUEIL */
+.hero {
+    background: #dceaff;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    line-height: 1.7;
+    font-size: 17px;
+    margin-bottom: 28px;
+    color: #344765;
+}
+
+.btn {
+    background: #102d50;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 9px;
+    display: inline-block;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #164c85;
+    transform: translateY(-2px);
+}
+
+/* SERVICES */
+.services {
+    padding: 38px 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.services h2 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000010;
+    border: 1px solid #edf1f7;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px #00000015;
+}
+
+.card h3 {
+    color: #164c85;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #65758b;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* PIED DE PAGE */
+footer {
+    background: #102d50;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 20px;
+}
+
+footer p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+footer p:last-child {
+    color: #dceaff;
+}
+
+/* TELEPHONE */
+@media (max-width: 600px) {
+
+    header {
+        padding: 27px 12px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .hero {
+        padding: 45px 18px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .services {
+        padding: 30px 18px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 EduParents</h1>
+    <p>Le suivi scolaire en toute simplicité</p>
+</header>
+
+<section class="hero">
+
+    <h2>Bienvenue sur EduParents</h2>
+
+    <p>
+        Suivez la scolarité de votre enfant
+        partout et à tout moment.
+    </p>
+
+    <a href="Connexion.html" class="btn">
+        Espace Parent
+    </a>
+
+</section>
+
+<section class="services">
+
+    <h2>Nos services</h2>
+
+    <div class="card">
+        <h3>📚 Notes scolaires</h3>
+        <p>
+            Consultez les résultats de votre enfant
+            et suivez son évolution scolaire.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>📅 Emploi du temps</h3>
+        <p>
+            Consultez les horaires des cours
+            et organisez la semaine scolaire.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>📋 Absences</h3>
+        <p>
+            Suivez les absences et les retards
+            de votre enfant.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>📢 Annonces</h3>
+        <p>
+            Découvrez les informations
+            et les actualités de l'établissement.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 EduParents</p>
+    <p>Votre enfant, notre priorité.</p>
+</footer>
+
+</body>
+</html>

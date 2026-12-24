@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduParents - Absences</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      background: #1565c0;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .carte {
+      background: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #1565c0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>EduParents</h1>
+    <h2>Absences et retards</h2>
+  </header>
+
+  <div class="carte">
+    <h3>Informations de l'élève</h3>
+    <p>Chargement...</p>
+  </div>
+
+  <div class="carte">
+    <h3>Historique des absences</h3>
+    <p>Chargement...</p>
+  </div>
+
+  <div class="carte">
+    <h3>Retards</h3>
+    <p>Chargement...</p>
+  </div>
+
+  <a href="Dashboard.html">← Retour au tableau de bord</a>
+
+  <script>
+    const id = localStorage.getItem("identifiantEleve");
+
+    if (!id) {
+      alert("Veuillez vous connecter d'abord.");
+      window.location.href = "Connexion.html";
+    } else {
+      fetch("Eleves.json")
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Fichier introuvable");
+          }
+          return response.json();
+        })
+        .then(eleves => {
+          const eleve = eleves.find(e => e.id === id);
+
+          if (!eleve) {
+            alert("Élève introuvable !");
+            return;
+          }
+
+          const cartes = document.querySelectorAll(".carte");
+
+          cartes[0].innerHTML = `
+            <h3>Informations de l'élève</h3>
+            <p><strong>Nom :</strong> ${eleve.prenom} ${eleve.nom}</p>
+            <p><strong>Classe :</strong> ${eleve.classe}</p>
+          `;
+
+          const absences = eleve.absences || [];
+          const retards = eleve.retards || [];
+
+          cartes[1].innerHTML = `
+            <h3>Historique des absences</h3>
+            ${
+              absences.length > 0
+                ? absences.map(a => `
+                    <p><strong>Date :</strong> ${a.date || "Non précisée"}</p>
+                    <p><strong>Motif :</strong> ${a.motif || "Non précisé"}</p>
+                    <p><strong>Statut :</strong> ${a.statut || "Non précisé"}</p>
+                    <hr>
+                  `).join("")
+                : "<p>Aucune absence enregistrée.</p>"
+            }
+          `;
+
+          cartes[2].innerHTML = `
+            <h3>Retards</h3>
+            ${
+              retards.length > 0
+                ? retards.map(r => `
+                    <p><strong>Date :</strong> ${r.date || "Non précisée"}</p>
+                    <p><strong>Durée :</strong> ${r.duree || "Non précisée"}</p>
+                    <hr>
+                  `).join("")
+                : "<p>Aucun retard enregistré.</p>"
+            }
+          `;
+        })
+        .catch(erreur => {
+          alert("Erreur : " + erreur.message);
+        });
+    }
+  </script>
+
+</body>
+</html>

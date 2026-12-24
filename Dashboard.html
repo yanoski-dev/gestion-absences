@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduParents - Tableau de bord</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3f6fb;
+      color: #172b4d;
+    }
+
+    header {
+      background: linear-gradient(135deg, #102b52, #1764a5);
+      color: white;
+      padding: 28px 18px;
+      border-radius: 0 0 22px 22px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #dbe7f7;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 22px 15px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .welcome {
+      margin-bottom: 22px;
+    }
+
+    .welcome h2 {
+      color: #102b52;
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #63748b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .student {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px #0000000d;
+      border-left: 5px solid #1764a5;
+    }
+
+    .student h3 {
+      color: #1764a5;
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+
+    .student p {
+      margin: 12px 0;
+      color: #43546b;
+      font-size: 14px;
+    }
+
+    .student strong {
+      color: #102b52;
+    }
+
+    .section-title {
+      margin-bottom: 15px;
+      color: #102b52;
+      font-size: 19px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .service {
+      background: white;
+      padding: 23px 12px;
+      border-radius: 16px;
+      text-align: center;
+      text-decoration: none;
+      color: #102b52;
+      box-shadow: 0 4px 15px #0000000d;
+      transition: transform 0.2s;
+    }
+
+    .service:active {
+      transform: scale(0.97);
+    }
+
+    .service span {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .service h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .service p {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #63748b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #68788e;
+      font-size: 13px;
+    }
+
+    .logout {
+      display: block;
+      margin: 18px auto 0;
+      background: #d93636;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 350px) {
+      .services {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>EduParents</h1>
+    <p>Votre espace de suivi scolaire</p>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <h2>Bienvenue dans votre espace parent 👋</h2>
+      <p>Retrouvez facilement toutes les informations scolaires de votre enfant.</p>
+    </section>
+
+    <section class="student">
+      <h3>👨‍🎓 Informations de l'élève</h3>
+
+      <p><strong>Nom complet :</strong> <span id="nom">Chargement...</span></p>
+      <p><strong>Classe :</strong> <span id="classe">Chargement...</span></p>
+      <p><strong>Identifiant :</strong> <span id="identifiant">Chargement...</span></p>
+    </section>
+
+    <h3 class="section-title">Nos services</h3>
+
+    <section class="services">
+
+      <a href="Notes.html" class="service">
+        <span>📚</span>
+        <h3>Notes et moyennes</h3>
+        <p>Consulter les résultats scolaires</p>
+      </a>
+
+      <a href="Absences.html" class="service">
+        <span>📝</span>
+        <h3>Absences et retards</h3>
+        <p>Suivre les absences de l'élève</p>
+      </a>
+
+      <a href="emploi.html" class="service">
+        <span>📅</span>
+        <h3>Emploi du temps</h3>
+        <p>Consulter le programme des cours</p>
+      </a>
+
+      <a href="annonces.html" class="service">
+        <span>📢</span>
+        <h3>Annonces</h3>
+        <p>Actualités de l'établissement</p>
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>EduParents © 2026 - Tous droits réservés</p>
+
+    <button class="logout" onclick="deconnexion()">
+      Déconnexion
+    </button>
+  </footer>
+
+  <script>
+    const id = localStorage.getItem("identifiantEleve");
+
+    if (!id) {
+      alert("Veuillez vous connecter d'abord.");
+      window.location.href = "Connexion.html";
+    } else {
+      fetch("Eleves.json")
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Fichier introuvable");
+          }
+          return response.json();
+        })
+        .then(eleves => {
+          const eleve = eleves.find(e => e.id === id);
+
+          if (!eleve) {
+            alert("Élève introuvable !");
+            return;
+          }
+
+          document.getElementById("nom").textContent =
+            eleve.prenom + " " + eleve.nom;
+
+          document.getElementById("classe").textContent =
+            eleve.classe;
+
+          document.getElementById("identifiant").textContent =
+            eleve.id;
+        })
+        .catch(erreur => {
+          alert("Erreur : " + erreur.message);
+        });
+    }
+
+    function deconnexion() {
+      localStorage.removeItem("identifiantEleve");
+      window.location.href = "Connexion.html";
+    }
+  </script>
+
+</body>
+</html>
+
