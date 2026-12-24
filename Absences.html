@@ -128,6 +128,13 @@
           alert("Erreur : " + erreur.message);
         });
     }
+    let absAdmin=JSON.parse(localStorage.getItem('absencesAdmin')||'[]').filter(a=>a.id===localStorage.getItem('identifiantEleve'));
+if(absAdmin.length){
+let div=document.createElement('div');
+div.style.cssText='background:#fdecea;border:2px solid #e74c3c;border-radius:12px;padding:15px;margin:15px;font-family:Arial';
+div.innerHTML='<h2>🚫 Absences ajoutées par l\'administration</h2>'+absAdmin.map(a=>'<p><b>Date :</b> '+a.date+'<br><b>Motif :</b> '+a.motif+'</p>').join('');
+document.body.prepend(div);
+}
   </script>
 
 </body>
