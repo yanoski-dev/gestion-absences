@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduParents - Notes</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f5fa;
+      color: #172b4d;
+    }
+
+    header {
+      background: #102b52;
+      color: white;
+      padding: 25px 18px;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .carte {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+    }
+
+    h2 {
+      color: #102b52;
+    }
+
+    .info {
+      color: #64748b;
+    }
+
+    a {
+      display: block;
+      background: #102b52;
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>EduParents</h1>
+    <p>Consultation des notes</p>
+  </header>
+
+  <main>
+    <h2>Résultats scolaires</h2>
+
+    <div class="carte">
+      <p><strong>Élève :</strong> Chargement...</p>
+      <p><strong>Classe :</strong> Chargement...</p>
+    </div>
+
+    <div class="carte">
+      <h3>Notes par matière</h3>
+      <p class="info">Chargement des notes...</p>
+    </div>
+
+    <div class="carte">
+      <h3>Moyenne générale</h3>
+      <p class="info">Chargement...</p>
+    </div>
+
+    <a href="Dashboard.html">Retour au tableau de bord</a>
+  </main>
+
+  <script>
+    const id = localStorage.getItem("identifiantEleve");
+
+    if (!id) {
+      alert("Veuillez vous connecter d'abord.");
+      window.location.href = "Connexion.html";
+    } else {
+      fetch("Eleves.json")
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Fichier introuvable");
+          }
+          return response.json();
+        })
+        .then(eleves => {
+          const eleve = eleves.find(e => e.id === id);
+          const cartes = document.querySelectorAll(".carte");
+
+          if (!eleve) {
+            alert("Élève introuvable !");
+            return;
+          }
+
+          cartes[0].innerHTML = `
+            <p><strong>Élève :</strong> ${eleve.prenom} ${eleve.nom}</p>
+            <p><strong>Classe :</strong> ${eleve.classe}</p>
+          `;
+
+          cartes[1].innerHTML = `
+            <h3>Notes par matière</h3>
+            ${Object.entries(eleve.notes || {}).map(([matiere, note]) =>
+              `<p>${matiere} : ${note}/20</p>`
+            ).join("")}
+          `;
+
+          cartes[2].innerHTML = `
+            <h3>Moyenne générale</h3>
+            <p>${eleve.moyenne}/20</p>
+          `;
+        })
+        .catch(erreur => {
+          alert("Erreur : " + erreur.message);
+        });
+    }
+  </script>
+
+</body>
+</html>
