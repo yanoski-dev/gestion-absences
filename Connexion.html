@@ -36,6 +36,7 @@ async function connexion(){
     localStorage.setItem('eleveId',eleve.id);
     localStorage.setItem('identifiant',eleve.id);
     localStorage.setItem('eleve',JSON.stringify(eleve));
+    localStorage.setItem('identifiantEleve',eleve.id);
     window.location.href='Dashboard.html';
   }catch(e){msg.textContent='Erreur de chargement des élèves';}
 }
