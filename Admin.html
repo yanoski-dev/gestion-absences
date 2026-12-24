@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Admin - EduParents</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:20px}
+.carte{background:white;max-width:700px;margin:20px auto;padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{color:#1a3a6b;text-align:center}
+h2{color:#1a3a6b}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#1a3a6b;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;width:100%;font-size:16px}
+button:hover{background:#2a5298}
+.rouge{background:#c0392b}
+.ok{color:green;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="carte">
+<h1>🛠️ Espace Admin</h1>
+<p>Bienvenue dans l'espace administration / prof.</p>
+<button class="rouge" onclick="deconnexion()">Se déconnecter</button>
+</div>
+
+<div class="carte">
+<h2>📢 Publier une annonce</h2>
+<input id="annonceTitre" placeholder="Titre de l'annonce">
+<textarea id="annonceTexte" placeholder="Texte de l'annonce"></textarea>
+<button onclick="ajouterAnnonce()">Publier l'annonce</button>
+<p class="ok" id="msgAnnonce"></p>
+</div>
+
+<div class="carte">
+<h2>🚫 Ajouter une absence</h2>
+<input id="absenceId" placeholder="Identifiant élève (ex : ELV-0007)">
+<input id="absenceDate" type="date">
+<input id="absenceMotif" placeholder="Motif (ex : Maladie)">
+<button onclick="ajouterAbsence()">Ajouter l'absence</button>
+<p class="ok" id="msgAbsence"></p>
+</div>
+
+<div class="carte">
+<h2>📝 Ajouter une note</h2>
+<input id="noteId" placeholder="Identifiant élève (ex : ELV-0007)">
+<input id="noteMatiere" placeholder="Matière (ex : Mathématiques)">
+<input id="noteValeur" type="number" step="0.5" min="0" max="20" placeholder="Note sur 20">
+<button onclick="ajouterNote()">Ajouter la note</button>
+<p class="ok" id="msgNote"></p>
+</div>
+
+<script>
+if(localStorage.getItem('role')!=='admin'){
+  window.location.href='Connexion.html';
+}
+function deconnexion(){
+  localStorage.clear();
+  window.location.href='Connexion.html';
+}
+function ajouterAnnonce(){
+  let annonces=JSON.parse(localStorage.getItem('annoncesAdmin')||'[]');
+  annonces.unshift({
+    titre:document.getElementById('annonceTitre').value,
+    texte:document.getElementById('annonceTexte').value,
+    date:new Date().toLocaleDateString('fr-FR')
+  });
+  localStorage.setItem('annoncesAdmin',JSON.stringify(annonces));
+  document.getElementById('msgAnnonce').textContent='✅ Annonce publiée !';
+}
+function ajouterAbsence(){
+  let absences=JSON.parse(localStorage.getItem('absencesAdmin')||'[]');
+  absences.unshift({
+    id:document.getElementById('absenceId').value.trim(),
+    date:document.getElementById('absenceDate').value,
+    motif:document.getElementById('absenceMotif').value
+  });
+  localStorage.setItem('absencesAdmin',JSON.stringify(absences));
+  document.getElementById('msgAbsence').textContent='✅ Absence ajoutée !';
+}
+function ajouterNote(){
+  let notes=JSON.parse(localStorage.getItem('notesAdmin')||'[]');
+  notes.unshift({
+    id:document.getElementById('noteId').value.trim(),
+    matiere:document.getElementById('noteMatiere').value,
+    valeur:document.getElementById('noteValeur').value
+  });
+  localStorage.setItem('notesAdmin',JSON.stringify(notes));
+  document.getElementById('msgNote').textContent='✅ Note ajoutée !';
+}
+</script>
+</body>
+</html>
