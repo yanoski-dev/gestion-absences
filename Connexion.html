@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion - EduParents</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef3ff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+.box{background:white;padding:35px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1);width:90%;max-width:380px;text-align:center}
+h1{color:#2563eb} input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:13px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+#msg{color:red}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎓 EduParents</h1>
+<h2>Espace Parent</h2>
+<input id="id" placeholder="Identifiant (ex : ELV-0007)">
+<input id="mdp" type="password" placeholder="Mot de passe">
+<button onclick="connexion()">Se connecter</button>
+<p id="msg"></p>
+</div>
+<script>
+async function connexion(){
+  const id=document.getElementById('id').value.trim().toUpperCase();
+  const mdp=document.getElementById('mdp').value.trim();
+  const msg=document.getElementById('msg');
+  if(mdp!=='1234'){msg.textContent='Mot de passe incorrect';return;}
+  try{
+    const r=await fetch('Eleves.json');
+    const eleves=await r.json();
+    const liste=Array.isArray(eleves)?eleves:eleves.eleves;
+    const eleve=liste.find(e=>e.id.toUpperCase()===id);
+    if(!eleve){msg.textContent='Identifiant introuvable';return;}
+    localStorage.setItem('eleveId',eleve.id);
+    localStorage.setItem('identifiant',eleve.id);
+    localStorage.setItem('eleve',JSON.stringify(eleve));
+    window.location.href='Dashboard.html';
+  }catch(e){msg.textContent='Erreur de chargement des élèves';}
+}
+</script>
+</body>
+</html>
